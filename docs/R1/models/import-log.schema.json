@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "import-log",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "attempts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "import_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "attempted_at": {
+            "type": "string",
+            "minLength": 1,
+            "format": "date-time"
+          },
+          "status": {
+            "enum": [
+              "accepted",
+              "duplicate",
+              "rejected"
+            ]
+          },
+          "dataset_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "files": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "tickets.csv": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "events.csv": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "sla_targets.csv": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              }
+            }
+          },
+          "counts": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "tickets": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "events": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "sla_targets": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "tickets",
+                  "events",
+                  "sla_targets"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "file": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "line": {
+                  "anyOf": [
+                    {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "reason": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "file",
+                "line",
+                "reason"
+              ]
+            }
+          }
+        },
+        "required": [
+          "import_id",
+          "attempted_at",
+          "status",
+          "dataset_id",
+          "source",
+          "files",
+          "counts",
+          "errors"
+        ],
+        "if": {
+          "properties": {
+            "status": {
+              "const": "rejected"
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "dataset_id": {
+              "type": "null"
+            },
+            "counts": {
+              "type": "null"
+            },
+            "errors": {
+              "minItems": 1
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "dataset_id": {
+              "type": "string",
+              "minLength": 1
+            },
+            "counts": {
+              "type": "object"
+            },
+            "errors": {
+              "maxItems": 0
+            },
+            "files": {
+              "required": [
+                "tickets.csv",
+                "events.csv",
+                "sla_targets.csv"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "attempts"
+  ]
+}

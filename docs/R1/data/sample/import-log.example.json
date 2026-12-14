@@ -1,0 +1,39 @@
+{
+  "schema_version": "0.1",
+  "attempts": [
+    {
+      "import_id": "EXAMPLE-001",
+      "attempted_at": "2026-10-02T18:00:00+03:00",
+      "status": "accepted",
+      "dataset_id": "T1-reconstructed-0.1",
+      "source": "Восстановлено по таблице 21 практик 5–6",
+      "files": {
+        "tickets.csv": "743b493cd903ae147f348745537908560e7067ae238d8162d8693e9b0767fc3a",
+        "events.csv": "64fdb1b77d661ec8e9b0f51780b35d5c589d5556a558e6127a83822895d6c237",
+        "sla_targets.csv": "250ec5e29afb54da2179dddc1e5bb1b00a221f17c7224ba1f672cb925555241a"
+      },
+      "counts": {
+        "tickets": 4,
+        "events": 11,
+        "sla_targets": 3
+      },
+      "errors": []
+    },
+    {
+      "import_id": "EXAMPLE-002",
+      "attempted_at": "2026-10-02T18:05:00+03:00",
+      "status": "rejected",
+      "dataset_id": null,
+      "source": "Пример записи об ошибке",
+      "files": {},
+      "counts": null,
+      "errors": [
+        {
+          "file": "tickets.csv",
+          "line": 2,
+          "reason": "Неверный формат created_at"
+        }
+      ]
+    }
+  ]
+}

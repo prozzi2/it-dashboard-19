@@ -1,0 +1,22 @@
+{
+  "queues": [
+    {
+      "queue_id": "Q-FIRST",
+      "name": "Первая линия"
+    },
+    {
+      "queue_id": "Q-NET",
+      "name": "Сети"
+    }
+  ],
+  "assignees": [
+    {
+      "assignee_id": "A-VOLKOV",
+      "display_name": "С. Волков"
+    },
+    {
+      "assignee_id": "A-SOKOLOV",
+      "display_name": "Д. Соколов"
+    }
+  ]
+}
