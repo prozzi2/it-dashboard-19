@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { getReportCsv, priorities, round } from './data.js'
+import { getReportCsv, priorities, readinessOptions, round } from './data.js'
 import DateField from './DateField.jsx'
 
 const priorityLabel = { P1: 'Высокий', P2: 'Средний', P3: 'Низкий' }
@@ -12,7 +12,7 @@ export const minutes = (value) => number(value, ' мин')
 const percent = (value) => number(value, ' %')
 const dateLabel = (date) => date.split('-').reverse().join('.')
 
-export function Filters({ draft, setDraft, report, busy, onApply, onReset }) {
+export function Filters({ draft, setDraft, report, busy, onApply, onReset, ticketFilters }) {
   function update(event) {
     setDraft({ ...draft, [event.target.name]: event.target.value })
   }
@@ -25,7 +25,7 @@ export function Filters({ draft, setDraft, report, busy, onApply, onReset }) {
 
   return (
     <form className="panel filters" onSubmit={onApply}>
-      <div className="filters__fields">
+      <div className={'filters__fields' + (ticketFilters ? ' filters__fields_tickets' : '')}>
         <DateField name="from" label="Создана с" value={draft.from} defaultDate={report.period.from}
           onChange={(from) => setDraft({ ...draft, from })} />
         <DateField name="to" label="Создана по" value={draft.to} defaultDate={report.period.to}
@@ -41,6 +41,23 @@ export function Filters({ draft, setDraft, report, busy, onApply, onReset }) {
             </div>
           </div>
         ))}
+        {ticketFilters && <>
+          <div className="field readiness">
+            <label htmlFor="filter-readiness">Готовность</label>
+            <div className="field__select">
+              <select id="filter-readiness" value={ticketFilters.readiness}
+                onChange={event => ticketFilters.setReadiness(event.target.value)}>
+                {Object.entries(readinessOptions).map(([key, label]) =>
+                  <option key={key} value={key}>{label}</option>)}
+              </select>
+            </div>
+          </div>
+          <div className="field ticket-search">
+            <label htmlFor="ticket-search">Поиск по номеру</label>
+            <input id="ticket-search" type="search" autoComplete="off" placeholder="Например, 021 или TCK-T2-021"
+              value={ticketFilters.search} onChange={event => ticketFilters.setSearch(event.target.value)} />
+          </div>
+        </>}
         <div className="filters__buttons">
           <button className="button button_primary" disabled={busy}>Применить</button>
           <button className="button" type="button" onClick={onReset} disabled={busy}>Сбросить</button>

@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-14T16:48:04.052Z",
+  "date": "2026-12-14T17:34:16.022Z",
   "os": "Darwin 27.2.0",
   "cpu": "Apple M3 Pro",
   "browser": "Chrome 158.0.8127.108 headless",
@@ -7,8 +7,8 @@
   "viewport": "1440x960",
   "test": "T-14 local / T2 / 300 / reload to rendered dashboard / warm cache / ms",
   "times": [
-    73,
-    64,
+    68,
+    66,
     65
   ]
 }
