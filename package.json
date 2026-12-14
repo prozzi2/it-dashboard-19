@@ -1,0 +1,22 @@
+{
+  "name": "it-dashboard",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "node backend/src/server.js",
+    "test": "node tests/run.mjs && npm --prefix backend test",
+    "setup": "npm ci && npm --prefix backend ci && npm run build",
+    "demo": "node backend/src/server.js --open"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "vite": "8.4.2"
+  }
+}
