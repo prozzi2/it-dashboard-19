@@ -1,0 +1,285 @@
+<?xml version='1.0' encoding='utf-8'?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs" targetNamespace="urn:it-dashboard:bpmn:to-be">
+  <bpmn:error id="StorageError" name="Ошибка записи" errorCode="STORAGE_WRITE_FAILED" />
+  <bpmn:process id="Process" name="Подготовка отчёта — TO BE" isExecutable="false">
+    <bpmn:laneSet id="Lanes">
+      <bpmn:lane id="Lane0" name="Аналитик">
+        <bpmn:flowNodeRef>Start</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Export</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Upload</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Retry</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Fix</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Stop</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane1" name="Дашборд">
+        <bpmn:flowNodeRef>Check</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Valid</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Publish</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Rejected</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>WriteError</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Produce</bpmn:flowNodeRef>
+      </bpmn:lane>
+      <bpmn:lane id="Lane2" name="Руководитель">
+        <bpmn:flowNodeRef>Open</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Review</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>Download</bpmn:flowNodeRef>
+        <bpmn:flowNodeRef>End</bpmn:flowNodeRef>
+      </bpmn:lane>
+    </bpmn:laneSet>
+    <bpmn:startEvent id="Start" name="Нужен отчёт">
+      <bpmn:outgoing>Flow1</bpmn:outgoing>
+    </bpmn:startEvent>
+    <bpmn:manualTask id="Export" name="Выгрузить три CSV из 1С">
+      <bpmn:incoming>Flow1</bpmn:incoming>
+      <bpmn:outgoing>Flow2</bpmn:outgoing>
+    </bpmn:manualTask>
+    <bpmn:userTask id="Upload" name="Загрузить комплект">
+      <bpmn:incoming>Flow2</bpmn:incoming>
+      <bpmn:incoming>Flow11</bpmn:incoming>
+      <bpmn:outgoing>Flow3</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Check" name="Проверить комплект">
+      <bpmn:incoming>Flow3</bpmn:incoming>
+      <bpmn:outgoing>Flow4</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:exclusiveGateway id="Valid" name="Комплект верен?">
+      <bpmn:incoming>Flow4</bpmn:incoming>
+      <bpmn:outgoing>Flow5</bpmn:outgoing>
+      <bpmn:outgoing>Flow6</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:serviceTask id="Publish" name="Принять комплект или повтор">
+      <bpmn:incoming>Flow5</bpmn:incoming>
+      <bpmn:outgoing>Flow12</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:serviceTask id="Rejected" name="Записать отказ и показать причину">
+      <bpmn:incoming>Flow6</bpmn:incoming>
+      <bpmn:incoming>Flow7</bpmn:incoming>
+      <bpmn:outgoing>Flow8</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:boundaryEvent id="WriteError" name="Сбой записи" attachedToRef="Publish" cancelActivity="true">
+      <bpmn:outgoing>Flow7</bpmn:outgoing>
+      <bpmn:errorEventDefinition id="CaughtError" errorRef="StorageError" />
+    </bpmn:boundaryEvent>
+    <bpmn:exclusiveGateway id="Retry" name="Повторить?">
+      <bpmn:incoming>Flow8</bpmn:incoming>
+      <bpmn:outgoing>Flow9</bpmn:outgoing>
+      <bpmn:outgoing>Flow10</bpmn:outgoing>
+    </bpmn:exclusiveGateway>
+    <bpmn:userTask id="Fix" name="Исправить данные или устранить сбой">
+      <bpmn:incoming>Flow9</bpmn:incoming>
+      <bpmn:outgoing>Flow11</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="Stop" name="Прежний набор сохранён">
+      <bpmn:incoming>Flow10</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:userTask id="Open" name="Открыть отчёт и выбрать фильтры">
+      <bpmn:incoming>Flow12</bpmn:incoming>
+      <bpmn:outgoing>Flow13</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:serviceTask id="Produce" name="Рассчитать KPI">
+      <bpmn:incoming>Flow13</bpmn:incoming>
+      <bpmn:outgoing>Flow14</bpmn:outgoing>
+    </bpmn:serviceTask>
+    <bpmn:userTask id="Review" name="Проверить сводку и детали">
+      <bpmn:incoming>Flow14</bpmn:incoming>
+      <bpmn:outgoing>Flow15</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:userTask id="Download" name="Сохранить текущий CSV">
+      <bpmn:incoming>Flow15</bpmn:incoming>
+      <bpmn:outgoing>Flow16</bpmn:outgoing>
+    </bpmn:userTask>
+    <bpmn:endEvent id="End" name="Отчёт получен">
+      <bpmn:incoming>Flow16</bpmn:incoming>
+    </bpmn:endEvent>
+    <bpmn:sequenceFlow id="Flow1" sourceRef="Start" targetRef="Export" />
+    <bpmn:sequenceFlow id="Flow2" sourceRef="Export" targetRef="Upload" />
+    <bpmn:sequenceFlow id="Flow3" sourceRef="Upload" targetRef="Check" />
+    <bpmn:sequenceFlow id="Flow4" sourceRef="Check" targetRef="Valid" />
+    <bpmn:sequenceFlow id="Flow5" sourceRef="Valid" targetRef="Publish" name="Да" />
+    <bpmn:sequenceFlow id="Flow6" sourceRef="Valid" targetRef="Rejected" name="Нет" />
+    <bpmn:sequenceFlow id="Flow7" sourceRef="WriteError" targetRef="Rejected" />
+    <bpmn:sequenceFlow id="Flow8" sourceRef="Rejected" targetRef="Retry" />
+    <bpmn:sequenceFlow id="Flow9" sourceRef="Retry" targetRef="Fix" name="Да" />
+    <bpmn:sequenceFlow id="Flow10" sourceRef="Retry" targetRef="Stop" name="Нет" />
+    <bpmn:sequenceFlow id="Flow11" sourceRef="Fix" targetRef="Upload" name="Повтор" />
+    <bpmn:sequenceFlow id="Flow12" sourceRef="Publish" targetRef="Open" />
+    <bpmn:sequenceFlow id="Flow13" sourceRef="Open" targetRef="Produce" />
+    <bpmn:sequenceFlow id="Flow14" sourceRef="Produce" targetRef="Review" />
+    <bpmn:sequenceFlow id="Flow15" sourceRef="Review" targetRef="Download" />
+    <bpmn:sequenceFlow id="Flow16" sourceRef="Download" targetRef="End" />
+  </bpmn:process>
+  <bpmn:collaboration id="Collab">
+    <bpmn:participant id="Pool" name="Подготовка отчёта поддержки" processRef="Process" />
+  </bpmn:collaboration>
+  <bpmndi:BPMNDiagram id="Diagram">
+    <bpmndi:BPMNPlane id="Plane" bpmnElement="Collab">
+      <bpmndi:BPMNShape id="Pool_di" bpmnElement="Pool" isHorizontal="true">
+        <dc:Bounds x="20" y="58" width="1400" height="550" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane0_di" bpmnElement="Lane0" isHorizontal="true">
+        <dc:Bounds x="47" y="58" width="1373" height="206" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane1_di" bpmnElement="Lane1" isHorizontal="true">
+        <dc:Bounds x="47" y="264" width="1373" height="212" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Lane2_di" bpmnElement="Lane2" isHorizontal="true">
+        <dc:Bounds x="47" y="476" width="1373" height="132" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow1_di" bpmnElement="Flow1">
+        <di:waypoint x="170.0" y="130" />
+        <di:waypoint x="190.0" y="130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow2_di" bpmnElement="Flow2">
+        <di:waypoint x="326.0" y="130" />
+        <di:waypoint x="361.0" y="130" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow3_di" bpmnElement="Flow3">
+        <di:waypoint x="429" y="159" />
+        <di:waypoint x="429" y="304" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow4_di" bpmnElement="Flow4">
+        <di:waypoint x="497.0" y="333" />
+        <di:waypoint x="520.0" y="333" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow5_di" bpmnElement="Flow5">
+        <di:waypoint x="562.0" y="333" />
+        <di:waypoint x="613.0" y="333" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="562.5" y="316.0" width="50" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow6_di" bpmnElement="Flow6">
+        <di:waypoint x="541" y="354" />
+        <di:waypoint x="541" y="403" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="516.0" y="361.5" width="50" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow7_di" bpmnElement="Flow7">
+        <di:waypoint x="650" y="378" />
+        <di:waypoint x="650" y="432" />
+        <di:waypoint x="625.5" y="432" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow8_di" bpmnElement="Flow8">
+        <di:waypoint x="456.5" y="432" />
+        <di:waypoint x="342" y="432" />
+        <di:waypoint x="342" y="253" />
+        <di:waypoint x="590" y="253" />
+        <di:waypoint x="590" y="167" />
+        <di:waypoint x="557" y="146" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow9_di" bpmnElement="Flow9">
+        <di:waypoint x="562.0" y="130" />
+        <di:waypoint x="607.0" y="130" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="559.5" y="113.0" width="50" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow10_di" bpmnElement="Flow10">
+        <di:waypoint x="541" y="151" />
+        <di:waypoint x="541" y="189" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="535" y="155" width="50" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow11_di" bpmnElement="Flow11">
+        <di:waypoint x="690" y="101" />
+        <di:waypoint x="690" y="78" />
+        <di:waypoint x="429" y="78" />
+        <di:waypoint x="429" y="101" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="575" y="61" width="50" height="16" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow12_di" bpmnElement="Flow12">
+        <di:waypoint x="765" y="333" />
+        <di:waypoint x="778" y="333" />
+        <di:waypoint x="778" y="540" />
+        <di:waypoint x="794" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow13_di" bpmnElement="Flow13">
+        <di:waypoint x="879" y="511" />
+        <di:waypoint x="879" y="362" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow14_di" bpmnElement="Flow14">
+        <di:waypoint x="947" y="333" />
+        <di:waypoint x="1063" y="333" />
+        <di:waypoint x="1063" y="511" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow15_di" bpmnElement="Flow15">
+        <di:waypoint x="1139.5" y="540" />
+        <di:waypoint x="1174.5" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNEdge id="Flow16_di" bpmnElement="Flow16">
+        <di:waypoint x="1331.5" y="540" />
+        <di:waypoint x="1358.0" y="540" />
+      </bpmndi:BPMNEdge>
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start">
+        <dc:Bounds x="138.0" y="114.0" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="91" y="163" width="126" height="37" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Export_di" bpmnElement="Export">
+        <dc:Bounds x="190.0" y="101.0" width="136" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Upload_di" bpmnElement="Upload">
+        <dc:Bounds x="361.0" y="101.0" width="136" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Check_di" bpmnElement="Check">
+        <dc:Bounds x="361.0" y="304.0" width="136" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Valid_di" bpmnElement="Valid">
+        <dc:Bounds x="520.0" y="312.0" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="478" y="273" width="126" height="37" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Publish_di" bpmnElement="Publish">
+        <dc:Bounds x="613.0" y="304.0" width="152" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Rejected_di" bpmnElement="Rejected">
+        <dc:Bounds x="456.5" y="403.0" width="169" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="WriteError_di" bpmnElement="WriteError">
+        <dc:Bounds x="634.0" y="346.0" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="587" y="394" width="126" height="37" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Retry_di" bpmnElement="Retry">
+        <dc:Bounds x="520.0" y="109.0" width="42" height="42" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="478" y="88" width="126" height="37" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Fix_di" bpmnElement="Fix">
+        <dc:Bounds x="607.0" y="101.0" width="166" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Stop_di" bpmnElement="Stop">
+        <dc:Bounds x="525.0" y="189.0" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="478" y="228" width="126" height="37" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Open_di" bpmnElement="Open">
+        <dc:Bounds x="794.0" y="511.0" width="170" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Produce_di" bpmnElement="Produce">
+        <dc:Bounds x="811.0" y="304.0" width="136" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Review_di" bpmnElement="Review">
+        <dc:Bounds x="986.5" y="511.0" width="153" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="Download_di" bpmnElement="Download">
+        <dc:Bounds x="1174.5" y="511.0" width="157" height="58" />
+      </bpmndi:BPMNShape>
+      <bpmndi:BPMNShape id="End_di" bpmnElement="End">
+        <dc:Bounds x="1358.0" y="524.0" width="32" height="32" />
+        <bpmndi:BPMNLabel>
+          <dc:Bounds x="1311" y="562" width="126" height="37" />
+        </bpmndi:BPMNLabel>
+      </bpmndi:BPMNShape>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</bpmn:definitions>
