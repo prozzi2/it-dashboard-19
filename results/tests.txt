@@ -1,0 +1,62 @@
+
+> it-dashboard@1.0.0 test
+> node tests/run.mjs && npm --prefix backend test
+
+PASS T1 counts and chronology
+PASS T-05 earlier resolution
+PASS T-05 duplicate response
+PASS T-07 durations
+PASS T-08 SLA boundary and unique count
+PASS T-09 daily load
+PASS T-11 filter and empty
+PASS T-13 details
+PASS T2 counts, unique keys, references, chronology
+T2 comparison (calculation minus uploaded report):
+Q02 P1 resp_avg=0.000000 resolve_avg=0.000000 breach_rate=-0.000000 load_avg=-0.000000
+Q02 P2 resp_avg=0.000000 resolve_avg=-0.000000 breach_rate=-0.000000 load_avg=0.000000
+Q02 P3 resp_avg=-0.000000 resolve_avg=-0.000000 breach_rate=0.000000 load_avg=0.000000
+Q01 P3 resp_avg=-0.000000 resolve_avg=-0.000000 breach_rate=-0.000000 load_avg=-0.000000
+Q01 P1 resp_avg=0.292792 resolve_avg=3.298799 breach_rate=1.726727 load_avg=-0.032258
+Q01 P2 resp_avg=-0.000000 resolve_avg=0.000000 breach_rate=-0.000000 load_avg=-0.000000
+T2 module only, ms: 5.40
+T2 summary: {"count":300,"resolved":300,"active":0,"resp_avg":54.71666666666667,"resp_median":36.5,"resolve_avg":380.7,"resolve_median":240,"sla_eligible":300,"breaches":159,"breach_rate":53,"load_avg":12.161290322580646}
+PASS checks: 9
+PASS T1 full reference
+PASS T2 full reference
+
+> it-support-sla-api@0.1.0 test
+> node --test
+
+▶ Сквозная проверка API, контрольных наборов и хранилища
+  ✔ T-01 · первый импорт и журнал (1.39525ms)
+  ✔ T02-a-missing-file (5.75ms)
+  ✔ T02-b-missing-column (3.459417ms)
+  ✔ T03-a-empty-field (4.020667ms)
+  ✔ T03-b-invalid-date (3.575ms)
+  ✔ T03-c-priority-P4 (3.655417ms)
+  ✔ T04-a-bad-ticket-ref (2.807208ms)
+  ✔ T04-b-bad-assignee (2.654583ms)
+  ✔ T04-c-missing-sla (2.772833ms)
+  ✔ T05-a-resolve-before-create (3.443791ms)
+  ✔ T05-b-two-responses (2.726042ms)
+  ✔ T05-c-duplicate-ticket (2.698625ms)
+  ✔ T-06 · повтор без замены (1.774917ms)
+  ✔ T-07…10, T-13 · сводка, все группы и нарушения T1 (0.897625ms)
+  ✔ T-11 · фильтры, границы и пустой отчёт (3.592916ms)
+  ✔ T-12 · CSV по фильтру P1 (0.729166ms)
+  ✔ T2 · 300 заявок и все группы (25.616125ms)
+  ✔ T1 → T2 → T1 и повторное чтение с диска (4.406ms)
+  ✔ Формат R1 с часовым поясом и кодами (3.859583ms)
+  ✔ Нет норматива, невозможная дата, назначение до создания (5.401417ms)
+  ✔ Параллельные загрузки не разрывают снимок и журнал (18.96925ms)
+✔ Сквозная проверка API, контрольных наборов и хранилища (211.212542ms)
+✔ validates ticket-event relationships and chronology (2.042583ms)
+✔ detects missing first response and SLA target (0.472375ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 259.688541

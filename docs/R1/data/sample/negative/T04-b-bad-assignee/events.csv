@@ -1,0 +1,12 @@
+ticket_id,event_type,event_at
+TCK-T1,assigned,2026-10-01T10:02:00+03:00
+TCK-T1,first_response,2026-10-01T10:15:00+03:00
+TCK-T1,resolved,2026-10-01T11:00:00+03:00
+TCK-T2,assigned,2026-10-01T10:05:00+03:00
+TCK-T2,first_response,2026-10-01T10:45:00+03:00
+TCK-T2,resolved,2026-10-01T15:10:00+03:00
+TCK-T3,assigned,2026-10-01T09:10:00+03:00
+TCK-T3,first_response,2026-10-01T10:30:00+03:00
+TCK-T3,resolved,2026-10-01T17:30:00+03:00
+TCK-T4,assigned,2026-10-01T12:05:00+03:00
+TCK-T4,first_response,2026-10-01T12:20:00+03:00
