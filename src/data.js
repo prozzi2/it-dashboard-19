@@ -45,15 +45,43 @@ function toUiGroups(rows) {
   })).sort((a,b) => a.name.localeCompare(b.name, 'ru'))
 }
 
-function toUiTicket(ticket) {
-  const both = ticket.response_breach && ticket.resolution_breach
+export const readinessOptions = {
+  all: 'Все заявки',
+  open: 'Не решены',
+  response: 'Задержка ответа',
+  resolution: 'Задержка решения',
+  onTime: 'Без задержек',
+  both: 'Обе задержки',
+  breached: 'Нарушения SLA',
+}
+
+export function matchesReadiness(ticket, value) {
+  switch (value) {
+    case 'open': return ticket.open
+    case 'response': return ticket.responseBreach
+    case 'resolution': return ticket.resolveBreach
+    case 'onTime': return ticket.onTime
+    case 'both': return ticket.responseBreach && ticket.resolveBreach
+    case 'breached': return ticket.breached
+    default: return true
+  }
+}
+
+export function toUiTicket(ticket) {
+  const delays = Number(ticket.response_breach) + Number(ticket.resolution_breach)
+  const open = !ticket.closed_at
+  const reason = delays === 2 ? 'Оба срока' : ticket.response_breach ? 'Ответ' : 'Решение'
   return {
     ticket_id: ticket.ticket_id,
     created_at: ticket.created_at,
     priority: ticket.priority,
     queue: ticket.queue_id,
     assignee: ticket.assignee_id,
-    breach: both ? 'Оба срока' : ticket.response_breach ? 'Ответ' : 'Решение',
+    open,
+    onTime: !open && delays === 0,
+    breached: ticket.breach === true,
+    tone: delays === 2 ? 'double' : delays === 1 ? 'late' : open ? 'open' : 'ok',
+    statusLabel: open ? (delays ? 'Не решена · ответ' : 'Не решена') : delays ? reason : 'В срок',
     history: ticket.events.map((event) => ({ event: event.event_type, ts: event.event_at }))
       .sort((a, b) => timeMs(a.ts) - timeMs(b.ts)),
     responseMinutes: ticket.response_min,
@@ -78,7 +106,7 @@ export async function getReport(filters = emptyFilters) {
     byPriority: toUiGroups(report.charts.by_priority),
     byQueue: toUiGroups(report.charts.by_queue).sort((a,b) => (b.breachRate ?? -1) - (a.breachRate ?? -1)),
     byAssignee: toUiGroups(report.charts.by_assignee),
-    violations: report.tickets.filter((ticket) => ticket.breach === true).map(toUiTicket),
+    tickets: report.tickets.map(toUiTicket),
     options: report.options,
   }
 }

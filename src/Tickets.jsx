@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { timeMs } from './data.js'
+import { matchesReadiness, timeMs } from './data.js'
 import { minutes } from './Overview.jsx'
 
 const eventLabels = {
@@ -11,6 +11,10 @@ const eventLabels = {
 const timeFormat = new Intl.DateTimeFormat('ru-RU', {
   dateStyle: 'short', timeStyle: 'short', timeZone: 'UTC',
 })
+
+function Status({ ticket }) {
+  return <span className={'badge ticket-status tone-' + ticket.tone}>{ticket.statusLabel}</span>
+}
 
 function TicketCard({ ticket }) {
   const history = [{ event: 'created', ts: ticket.created_at }, ...ticket.history]
@@ -35,65 +39,68 @@ function TicketCard({ ticket }) {
       <div className="ticket-card__sla">
         <h3>Проверка SLA</h3>
         <p>Первый ответ</p>
-        <strong className={ticket.responseBreach ? 'ticket-card__overdue' : undefined}>
+        <strong className={ticket.responseBreach ? 'ticket-card__overdue' : 'ticket-card__ok'}>
           {minutes(ticket.responseMinutes)} / норма {minutes(ticket.target.resp_minutes_target)}
         </strong>
         <p>Решение</p>
-        <strong className={ticket.resolveBreach ? 'ticket-card__overdue' : undefined}>
-          {minutes(ticket.resolveMinutes)} / норма {minutes(ticket.target.resolve_minutes_target)}
-        </strong>
-        <p><span className="badge badge_warning">{ticket.breach}</span></p>
+        {ticket.open
+          ? <strong>В работе / норма {minutes(ticket.target.resolve_minutes_target)}</strong>
+          : <strong className={ticket.resolveBreach ? 'ticket-card__overdue' : 'ticket-card__ok'}>
+              {minutes(ticket.resolveMinutes)} / норма {minutes(ticket.target.resolve_minutes_target)}
+            </strong>}
+        <p><Status ticket={ticket} /></p>
       </div>
     </article>
   )
 }
 
-export default function Tickets({ tickets }) {
+export default function Tickets({ tickets, readiness, search }) {
   const [selectedId, setSelectedId] = useState('')
-  const [pageIndex, setPage] = useState(0)
-  const pageSize = 8
-  const lastPage = Math.max(0, Math.ceil(tickets.length / pageSize) - 1)
-  const page = Math.min(pageIndex, lastPage)
-  const visible = tickets.slice(page * pageSize, (page + 1) * pageSize)
-  const selected = visible.find((ticket) => ticket.ticket_id === selectedId) || visible[0]
-
-  if (!tickets.length) return <p className="panel message" role="status">Нарушений SLA нет</p>
+  const query = search.trim().toLowerCase()
+  const rows = tickets.filter(ticket => matchesReadiness(ticket, readiness)
+    && ticket.ticket_id.toLowerCase().includes(query))
+  const selected = rows.find(ticket => ticket.ticket_id === selectedId) ?? rows[0]
 
   return (
-    <div className="violations">
-      <section className="panel panel_padded">
-        <div className="violations__heading">
-          <h2>Обращения</h2><span>Найдено: {tickets.length}</span>
+    <div className="tickets">
+      <section className="panel ticket-list" aria-label="Список заявок">
+        <div className="ticket-list__heading">
+          <h2>Обращения</h2>
+          <span role="status">Найдено: {rows.length} из {tickets.length}</span>
         </div>
-        <div className="table-scroll">
-          <table className="report-table">
-            <thead>
-              <tr><th>Номер</th><th>Приоритет</th><th>Исполнитель</th><th>Ответ</th><th>Решение</th><th>Нарушение</th></tr>
-            </thead>
-            <tbody>
-              {visible.map((ticket) => (
-                <tr key={ticket.ticket_id} className={selected === ticket ? 'report-table__row_selected' : ''}>
-                  <th scope="row">
-                    <button className="ticket-link" onClick={() => setSelectedId(ticket.ticket_id)}
-                      aria-pressed={selected === ticket}>{ticket.ticket_id}</button>
-                  </th>
-                  <td>{ticket.priority}</td><td>{ticket.assignee}</td>
-                  <td>{minutes(ticket.responseMinutes)}</td><td>{minutes(ticket.resolveMinutes)}</td>
-                  <td><span className="badge badge_warning">{ticket.breach}</span></td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        {lastPage > 0 && (
-          <div className="violations__pages">
-            <button className="button" disabled={page === 0} onClick={() => setPage(page - 1)}>Предыдущая</button>
-            <span>{page + 1} / {lastPage + 1}</span>
-            <button className="button" disabled={page === lastPage} onClick={() => setPage(page + 1)}>Следующая</button>
+        {!rows.length ? (
+          <p className="message">{tickets.length
+            ? 'Нет совпадений. Измените готовность или номер заявки.'
+            : 'Нет заявок по выбранным фильтрам.'}</p>
+        ) : (
+          <div className="ticket-list__scroll" tabIndex={0} role="region" aria-label="Таблица заявок">
+            <table className="report-table">
+              <thead>
+                <tr><th>Номер</th><th>Приоритет</th><th>Исполнитель</th><th>Ответ</th><th>Решение</th><th>Статус SLA</th></tr>
+              </thead>
+              <tbody>
+                {rows.map(ticket => (
+                  <tr key={ticket.ticket_id} className={'tone-' + ticket.tone}
+                    aria-selected={selected === ticket} onClick={() => setSelectedId(ticket.ticket_id)}>
+                    <th scope="row">
+                      <button className="ticket-link" aria-pressed={selected === ticket}>{ticket.ticket_id}</button>
+                    </th>
+                    <td>{ticket.priority}</td><td>{ticket.assignee}</td>
+                    <td className={ticket.responseBreach ? 'ticket-card__overdue' : 'ticket-card__ok'}>
+                      {minutes(ticket.responseMinutes)}
+                    </td>
+                    <td className={ticket.open ? '' : ticket.resolveBreach ? 'ticket-card__overdue' : 'ticket-card__ok'}>
+                      {minutes(ticket.resolveMinutes)}
+                    </td>
+                    <td><Status ticket={ticket} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         )}
       </section>
-      <TicketCard ticket={selected} />
+      {selected && <TicketCard ticket={selected} />}
     </div>
   )
 }
