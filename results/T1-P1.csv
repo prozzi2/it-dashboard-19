@@ -1,0 +1,2 @@
+﻿queue,priority,resp_avg,resolve_avg,breach_rate,load_avg
+Первая линия,P1,15,60,0,0.5
