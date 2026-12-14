@@ -9,6 +9,8 @@ const pages = { overview: 'Обзор', tickets: 'Заявки', upload: 'Заг
 
 export default function App() {
   const [page, setPage] = useState('overview')
+  const [readiness, setReadiness] = useState('all')
+  const [search, setSearch] = useState('')
   const [draft, setDraft] = useState(emptyFilters)
   const [report, setReport] = useState(null)
   const [status, setStatus] = useState(null)
@@ -43,7 +45,15 @@ export default function App() {
     loadReport(draft)
   }
 
+  function showTickets(mode) {
+    setReadiness(mode)
+    setSearch('')
+    setPage('tickets')
+  }
+
   function resetFilters() {
+    setReadiness('all')
+    setSearch('')
     setDraft(emptyFilters)
     return loadReport(emptyFilters)
   }
@@ -61,7 +71,7 @@ export default function App() {
 
   const title = {
     overview: 'Работа ИТ-поддержки',
-    tickets: 'Детали нарушений SLA',
+    tickets: 'Заявки',
     upload: 'Загрузка данных',
   }[page]
 
@@ -79,7 +89,7 @@ export default function App() {
         <nav className="sidebar__nav" aria-label="Разделы">
           {Object.entries(pages).map(([id, label]) => (
             <button key={id} className={'sidebar__link' + (page === id ? ' sidebar__link_active' : '')}
-              onClick={() => setPage(id)} disabled={importing} aria-current={page === id ? 'page' : undefined}>
+              onClick={() => id === 'tickets' ? showTickets('all') : setPage(id)} disabled={importing} aria-current={page === id ? 'page' : undefined}>
               {label}
             </button>
           ))}
@@ -92,7 +102,7 @@ export default function App() {
           <div>
             <h1>{title}</h1>
             {page === 'overview' && <p>Скорость обработки обращений и распределение нагрузки</p>}
-            {page === 'tickets' && <p>Обращения с превышением срока ответа или решения</p>}
+            {page === 'tickets' && <p>Сроки ответа и решения по каждому обращению</p>}
           </div>
           {page === 'overview' && (
             <div className="page-heading__actions">
@@ -107,14 +117,16 @@ export default function App() {
 
         {page !== 'upload' && report && (
           <Filters draft={draft} setDraft={setDraft} report={report} busy={busy}
+            ticketFilters={page === 'tickets' ? { readiness, setReadiness, search, setSearch } : null}
             onApply={applyFilters} onReset={resetFilters} />
         )}
         {error && page !== 'upload' && <p className="message message_type_error" role="alert">{error}</p>}
         {!report && busy && <p role="status">Загружаем отчёт…</p>}
         {!report && error && <button className="button" onClick={resetFilters}>Повторить</button>}
-        {page === 'overview' && report && <Overview report={report} onViolations={() => setPage('tickets')} />}
+        {page === 'overview' && report && <Overview report={report} onViolations={() => showTickets('breached')} />}
         <Suspense fallback={<p role="status">Открываем раздел…</p>}>
-          {page === 'tickets' && report && <Tickets tickets={report.violations} />}
+          {page === 'tickets' && report && <Tickets tickets={report.tickets} readiness={readiness} search={search}
+            key={JSON.stringify([report.id, report.appliedFilters, readiness, search])} />}
           {page === 'upload' && <Upload busy={busy || importing} onImport={upload}
             onOverview={() => setPage('overview')} />}
         </Suspense>

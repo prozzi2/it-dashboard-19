@@ -153,11 +153,7 @@ button:disabled { cursor: default; opacity: .48; }
 .report-table tbody tr:last-child > * { border-bottom: 0; }
 .report-table tbody tr { transition: background-color var(--motion); }
 .report-table tbody tr:hover { background: var(--hover); }
-.report-table tbody .report-table__row_selected, .report-table tbody .report-table__row_selected:hover { background: var(--yellow-tint); }
-.violations { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(290px, 1fr); align-items: start; gap: 16px; }
-.violations__heading, .ticket-card__heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.violations__heading span, .violations__pages span { font-size: 13px; color: var(--muted); white-space: nowrap; }
-.violations__pages { display: flex; justify-content: end; align-items: center; gap: 10px; margin-top: 12px; }
+.ticket-list__heading, .ticket-card__heading { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .ticket-link { background: none; padding: 0; border: 0; color: var(--yellow); font-weight: bold; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .badge { display: inline-block; border-radius: 4px; padding: 4px 8px; font-size: 12px; font-weight: 600; background: var(--hover); white-space: nowrap; }
 .badge_warning { background: #41282b; color: var(--red); }
@@ -187,7 +183,7 @@ button:disabled { cursor: default; opacity: .48; }
 @media (max-width: 970px) {
   .dashboard { grid-template-columns: 175px minmax(0, 1fr); }
   .overview__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .overview__charts, .violations { grid-template-columns: 1fr; }
+  .overview__charts { grid-template-columns: 1fr; }
   .filters__fields { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 680px) {
@@ -216,7 +212,7 @@ button:disabled { cursor: default; opacity: .48; }
 .chart__row small { white-space: nowrap; }
 .sample-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 .upload__feedback .ticket-link { margin-left: 12px; }
-.upload, .overview, .violations { min-width: 0; grid-auto-columns: minmax(0,1fr); }
+.upload, .overview, .tickets { min-width: 0; grid-auto-columns: minmax(0,1fr); }
 .upload__feedback { overflow-wrap: anywhere; }
 @media (max-width: 420px) {
   .chart__row { grid-template-columns: minmax(76px,1fr) 1fr 48px 56px; gap: 4px; font-size: 13px; }
@@ -252,4 +248,118 @@ button:disabled { cursor: default; opacity: .48; }
   .table-scroll { scrollbar-width: thin; }
   .chart__column { flex-basis: 40px; }
   .upload .filters__buttons { flex-wrap: wrap; }
+}
+
+/* Верхняя панель списка заявок */
+.filters__fields_tickets {
+  grid-template-columns: minmax(154px, .92fr) repeat(3, minmax(0, 1fr)) minmax(184px, 1.18fr);
+  gap: 12px 14px;
+}
+.filters__fields_tickets .date-field { grid-column: 1; }
+.filters__fields_tickets .date-field:nth-child(2) { grid-row: 2; }
+.filters__fields_tickets .ticket-search { grid-column: 2 / 4; }
+.filters__fields_tickets .filters__buttons { grid-column: 4 / -1; }
+.filters__fields_tickets .button { flex: 1; }
+.filters__fields_tickets .field__select { min-width: 0; }
+.ticket-search input { font: inherit; }
+.ticket-search input::placeholder { color: #a4a094; }
+
+/* Единый прокручиваемый список и карточка выбранной заявки */
+.tickets {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(312px, 1fr);
+  align-items: start;
+  gap: 16px;
+  --green: #81d8aa;
+}
+.ticket-list { overflow: hidden; }
+.ticket-list:only-child { grid-column: 1 / -1; }
+.ticket-list__heading { padding: 16px 18px; }
+.ticket-list__heading span { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ticket-list__scroll {
+  overflow: auto;
+  max-height: clamp(360px, calc(100dvh - 438px), 780px);
+  scrollbar-color: #726e61 var(--surface);
+  scroll-padding-top: 44px;
+}
+.ticket-list__scroll:focus-visible { outline-offset: -2px; }
+.ticket-list .report-table { margin: 0; border-collapse: separate; border-spacing: 0; }
+.ticket-list thead th {
+  position: sticky;
+  top: 0;
+  background: #262621;
+  border-top: 1px solid var(--border);
+  z-index: 1;
+}
+.ticket-list tr > * { white-space: nowrap; padding: 10px 8px; }
+.ticket-list tr > :first-child { padding-left: 16px; }
+.ticket-list tr > :last-child { padding-right: 14px; }
+.tone-ok { --accent: var(--green); --tint: #1b2b23; --tag: #224533; --stripe: #56b481; }
+.tone-late { --accent: var(--red); --tint: #302221; --tag: #502d2b; --stripe: #f27970; }
+.tone-double { --accent: #ffcada; --tint: #420f21; --tag: #821d40; --stripe: #b12250; }
+.tone-open { --accent: #f1c968; --tint: #302a19; --tag: #4a3d20; --stripe: var(--yellow); }
+.ticket-list tbody tr { background: var(--tint); cursor: pointer; }
+.ticket-list tbody tr:hover { background: color-mix(in srgb, var(--tint) 93%, white); }
+.ticket-list tbody tr[aria-selected="true"] { outline: 1px solid var(--yellow); outline-offset: -2px; }
+.ticket-list tbody th { box-shadow: inset 4px 0 var(--stripe); }
+.ticket-list .ticket-link { color: var(--accent); text-underline-offset: 3px; }
+.ticket-status { color: var(--accent); background: var(--tag); }
+.ticket-card__ok { color: var(--green); }
+.ticket-card { overflow-wrap: anywhere; }
+.ticket-card .badge { flex-shrink: 0; }
+@media (max-width: 1260px) {
+  .tickets { grid-template-columns: minmax(0, 1fr) 294px; gap: 10px; }
+  .ticket-list .report-table { font-size: 13px; }
+  .ticket-list tr > * { padding-inline: 5px; }
+  .ticket-list tr > :first-child { padding-left: 10px; }
+  .ticket-list tr > :last-child { padding-right: 8px; }
+  .filters__fields_tickets { gap: 10px 8px; }
+}
+@media (max-width: 1150px) {
+  .tickets { grid-template-columns: minmax(0, 1fr); }
+  .ticket-list__scroll { max-height: 46dvh; }
+  .ticket-card { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px 20px; }
+  .ticket-card__heading, .ticket-card__details { grid-column: 1 / -1; }
+  .ticket-card__details { margin-block: 0 8px; padding-top: 10px; }
+  .ticket-card__sla { grid-column: 2; grid-row: 3 / 5; border-top: 0; padding: 0; }
+  .ticket-card .timeline { margin-block: 0; }
+  .filters__fields_tickets { grid-template-columns: minmax(156px, 1fr) 1fr minmax(180px, 1fr); }
+  .filters__fields_tickets .ticket-search { grid-column: 1 / 3; }
+  .filters__fields_tickets .filters__buttons { grid-column: 3; }
+  .filters__fields_tickets .button { font-size: 14px; padding-inline: 8px; }
+}
+@media (max-width: 855px) {
+  .filters__fields_tickets { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .filters__fields_tickets .filters__buttons { grid-column: 1 / -1; }
+  .filters__fields_tickets .ticket-search { grid-column: 1 / -1; }
+  .filters__fields_tickets .date-field:nth-child(2) .calendar { left: 0; right: auto; }
+}
+@media (max-width: 740px) {
+  .ticket-card { display: block; }
+  .ticket-card__details { margin: 12px 0; }
+  .ticket-card__sla { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--border); }
+  .ticket-list__heading { padding: 12px; }
+  .ticket-list__heading h2 { font-size: 17px; }
+  .ticket-list thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .ticket-list table, .ticket-list tbody { display: block; }
+  .ticket-list tbody tr {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    align-items: center;
+    gap: 7px;
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+    box-shadow: inset 4px 0 var(--stripe);
+  }
+  .ticket-list .report-table tbody tr > * { border: 0; padding: 0; box-shadow: none; }
+  .ticket-list td:last-child { grid-column: 2 / 4; grid-row: 1; text-align: right; }
+  .ticket-list td:nth-child(2) { grid-row: 2; }
+  .ticket-list td:nth-child(3) { grid-row: 2; grid-column: 2 / 4; text-align: right; }
+  .ticket-list td:nth-child(4) { grid-row: 3; }
+  .ticket-list td:nth-child(5) { grid-row: 3; grid-column: 2 / 4; text-align: right; }
+  .ticket-list td::before { color: var(--muted); font-size: 11px; }
+  .ticket-list td:nth-child(2)::before { content: 'Приоритет '; }
+  .ticket-list td:nth-child(3)::before { content: 'Исполнитель '; }
+  .ticket-list td:nth-child(4)::before { content: 'Ответ '; }
+  .ticket-list td:nth-child(5)::before { content: 'Решение '; }
 }
