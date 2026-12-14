@@ -1,0 +1,384 @@
+{
+  "period": {
+    "from": "2026-10-01",
+    "to": "2026-10-02",
+    "days": 2
+  },
+  "summary": {
+    "count": 4,
+    "resolved": 3,
+    "active": 1,
+    "resp_avg": 42.5,
+    "resp_median": 32.5,
+    "resolve_avg": 293.3333333333333,
+    "resolve_median": 310,
+    "sla_eligible": 3,
+    "breaches": 2,
+    "breach_rate": 66.66666666666667,
+    "load_avg": 2.5
+  },
+  "by_priority": [
+    {
+      "priority": "P1",
+      "count": 1,
+      "resolved": 1,
+      "active": 0,
+      "resp_avg": 15,
+      "resp_median": 15,
+      "resolve_avg": 60,
+      "resolve_median": 60,
+      "sla_eligible": 1,
+      "breaches": 0,
+      "breach_rate": 0,
+      "load_avg": 0.5
+    },
+    {
+      "priority": "P2",
+      "count": 2,
+      "resolved": 1,
+      "active": 1,
+      "resp_avg": 32.5,
+      "resp_median": 32.5,
+      "resolve_avg": 310,
+      "resolve_median": 310,
+      "sla_eligible": 1,
+      "breaches": 1,
+      "breach_rate": 100,
+      "load_avg": 1.5
+    },
+    {
+      "priority": "P3",
+      "count": 1,
+      "resolved": 1,
+      "active": 0,
+      "resp_avg": 90,
+      "resp_median": 90,
+      "resolve_avg": 510,
+      "resolve_median": 510,
+      "sla_eligible": 1,
+      "breaches": 1,
+      "breach_rate": 100,
+      "load_avg": 0.5
+    }
+  ],
+  "by_queue": [
+    {
+      "queue": "Первая линия",
+      "count": 2,
+      "resolved": 1,
+      "active": 1,
+      "resp_avg": 17.5,
+      "resp_median": 17.5,
+      "resolve_avg": 60,
+      "resolve_median": 60,
+      "sla_eligible": 1,
+      "breaches": 0,
+      "breach_rate": 0,
+      "load_avg": 1.5
+    },
+    {
+      "queue": "Сети",
+      "count": 2,
+      "resolved": 2,
+      "active": 0,
+      "resp_avg": 67.5,
+      "resp_median": 67.5,
+      "resolve_avg": 410,
+      "resolve_median": 410,
+      "sla_eligible": 2,
+      "breaches": 2,
+      "breach_rate": 100,
+      "load_avg": 1
+    }
+  ],
+  "by_assignee": [
+    {
+      "assignee": "С. Волков",
+      "count": 2,
+      "resolved": 1,
+      "active": 1,
+      "resp_avg": 17.5,
+      "resp_median": 17.5,
+      "resolve_avg": 60,
+      "resolve_median": 60,
+      "sla_eligible": 1,
+      "breaches": 0,
+      "breach_rate": 0,
+      "load_avg": 1.5
+    },
+    {
+      "assignee": "Д. Соколов",
+      "count": 2,
+      "resolved": 2,
+      "active": 0,
+      "resp_avg": 67.5,
+      "resp_median": 67.5,
+      "resolve_avg": 410,
+      "resolve_median": 410,
+      "sla_eligible": 2,
+      "breaches": 2,
+      "breach_rate": 100,
+      "load_avg": 1
+    }
+  ],
+  "table": [
+    {
+      "queue": "Первая линия",
+      "priority": "P1",
+      "count": 1,
+      "resolved": 1,
+      "active": 0,
+      "resp_avg": 15,
+      "resp_median": 15,
+      "resolve_avg": 60,
+      "resolve_median": 60,
+      "sla_eligible": 1,
+      "breaches": 0,
+      "breach_rate": 0,
+      "load_avg": 0.5
+    },
+    {
+      "queue": "Сети",
+      "priority": "P2",
+      "count": 1,
+      "resolved": 1,
+      "active": 0,
+      "resp_avg": 45,
+      "resp_median": 45,
+      "resolve_avg": 310,
+      "resolve_median": 310,
+      "sla_eligible": 1,
+      "breaches": 1,
+      "breach_rate": 100,
+      "load_avg": 0.5
+    },
+    {
+      "queue": "Сети",
+      "priority": "P3",
+      "count": 1,
+      "resolved": 1,
+      "active": 0,
+      "resp_avg": 90,
+      "resp_median": 90,
+      "resolve_avg": 510,
+      "resolve_median": 510,
+      "sla_eligible": 1,
+      "breaches": 1,
+      "breach_rate": 100,
+      "load_avg": 0.5
+    },
+    {
+      "queue": "Первая линия",
+      "priority": "P2",
+      "count": 1,
+      "resolved": 0,
+      "active": 1,
+      "resp_avg": 20,
+      "resp_median": 20,
+      "resolve_avg": null,
+      "resolve_median": null,
+      "sla_eligible": 0,
+      "breaches": 0,
+      "breach_rate": null,
+      "load_avg": 1
+    }
+  ],
+  "details": [
+    {
+      "ticket_id": "TCK-T1",
+      "created_at": "2026-10-01T10:00:00",
+      "priority": "P1",
+      "queue": "Первая линия",
+      "assignee": "С. Волков",
+      "closed_at": "2026-10-01T11:00:00",
+      "response_minutes": 15,
+      "resolve_minutes": 60,
+      "resp_minutes_target": 15,
+      "resolve_minutes_target": 60,
+      "sla_eligible": true,
+      "breach": false,
+      "breach_type": null,
+      "active_days": 1,
+      "events": [
+        {
+          "ticket_id": "TCK-T1",
+          "event": "assigned",
+          "ts": "2026-10-01T10:02:00"
+        },
+        {
+          "ticket_id": "TCK-T1",
+          "event": "first_response",
+          "ts": "2026-10-01T10:15:00"
+        },
+        {
+          "ticket_id": "TCK-T1",
+          "event": "resolved",
+          "ts": "2026-10-01T11:00:00"
+        }
+      ]
+    },
+    {
+      "ticket_id": "TCK-T2",
+      "created_at": "2026-10-01T10:00:00",
+      "priority": "P2",
+      "queue": "Сети",
+      "assignee": "Д. Соколов",
+      "closed_at": "2026-10-01T15:10:00",
+      "response_minutes": 45,
+      "resolve_minutes": 310,
+      "resp_minutes_target": 30,
+      "resolve_minutes_target": 240,
+      "sla_eligible": true,
+      "breach": true,
+      "breach_type": "Оба срока",
+      "active_days": 1,
+      "events": [
+        {
+          "ticket_id": "TCK-T2",
+          "event": "assigned",
+          "ts": "2026-10-01T10:05:00"
+        },
+        {
+          "ticket_id": "TCK-T2",
+          "event": "first_response",
+          "ts": "2026-10-01T10:45:00"
+        },
+        {
+          "ticket_id": "TCK-T2",
+          "event": "resolved",
+          "ts": "2026-10-01T15:10:00"
+        }
+      ]
+    },
+    {
+      "ticket_id": "TCK-T3",
+      "created_at": "2026-10-01T09:00:00",
+      "priority": "P3",
+      "queue": "Сети",
+      "assignee": "Д. Соколов",
+      "closed_at": "2026-10-01T17:30:00",
+      "response_minutes": 90,
+      "resolve_minutes": 510,
+      "resp_minutes_target": 120,
+      "resolve_minutes_target": 480,
+      "sla_eligible": true,
+      "breach": true,
+      "breach_type": "Решение",
+      "active_days": 1,
+      "events": [
+        {
+          "ticket_id": "TCK-T3",
+          "event": "assigned",
+          "ts": "2026-10-01T09:10:00"
+        },
+        {
+          "ticket_id": "TCK-T3",
+          "event": "first_response",
+          "ts": "2026-10-01T10:30:00"
+        },
+        {
+          "ticket_id": "TCK-T3",
+          "event": "resolved",
+          "ts": "2026-10-01T17:30:00"
+        }
+      ]
+    },
+    {
+      "ticket_id": "TCK-T4",
+      "created_at": "2026-10-01T12:00:00",
+      "priority": "P2",
+      "queue": "Первая линия",
+      "assignee": "С. Волков",
+      "closed_at": "",
+      "response_minutes": 20,
+      "resolve_minutes": null,
+      "resp_minutes_target": 30,
+      "resolve_minutes_target": 240,
+      "sla_eligible": false,
+      "breach": null,
+      "breach_type": null,
+      "active_days": 2,
+      "events": [
+        {
+          "ticket_id": "TCK-T4",
+          "event": "assigned",
+          "ts": "2026-10-01T12:05:00"
+        },
+        {
+          "ticket_id": "TCK-T4",
+          "event": "first_response",
+          "ts": "2026-10-01T12:20:00"
+        }
+      ]
+    }
+  ],
+  "violations": [
+    {
+      "ticket_id": "TCK-T2",
+      "created_at": "2026-10-01T10:00:00",
+      "priority": "P2",
+      "queue": "Сети",
+      "assignee": "Д. Соколов",
+      "closed_at": "2026-10-01T15:10:00",
+      "response_minutes": 45,
+      "resolve_minutes": 310,
+      "resp_minutes_target": 30,
+      "resolve_minutes_target": 240,
+      "sla_eligible": true,
+      "breach": true,
+      "breach_type": "Оба срока",
+      "active_days": 1,
+      "events": [
+        {
+          "ticket_id": "TCK-T2",
+          "event": "assigned",
+          "ts": "2026-10-01T10:05:00"
+        },
+        {
+          "ticket_id": "TCK-T2",
+          "event": "first_response",
+          "ts": "2026-10-01T10:45:00"
+        },
+        {
+          "ticket_id": "TCK-T2",
+          "event": "resolved",
+          "ts": "2026-10-01T15:10:00"
+        }
+      ]
+    },
+    {
+      "ticket_id": "TCK-T3",
+      "created_at": "2026-10-01T09:00:00",
+      "priority": "P3",
+      "queue": "Сети",
+      "assignee": "Д. Соколов",
+      "closed_at": "2026-10-01T17:30:00",
+      "response_minutes": 90,
+      "resolve_minutes": 510,
+      "resp_minutes_target": 120,
+      "resolve_minutes_target": 480,
+      "sla_eligible": true,
+      "breach": true,
+      "breach_type": "Решение",
+      "active_days": 1,
+      "events": [
+        {
+          "ticket_id": "TCK-T3",
+          "event": "assigned",
+          "ts": "2026-10-01T09:10:00"
+        },
+        {
+          "ticket_id": "TCK-T3",
+          "event": "first_response",
+          "ts": "2026-10-01T10:30:00"
+        },
+        {
+          "ticket_id": "TCK-T3",
+          "event": "resolved",
+          "ts": "2026-10-01T17:30:00"
+        }
+      ]
+    }
+  ],
+  "empty": false
+}
