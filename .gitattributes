@@ -1,0 +1,10 @@
+* text=auto
+*.csv -text
+*.dt binary
+*.png binary
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.pdf binary
+*.command text eol=lf
+*.cmd text eol=crlf
