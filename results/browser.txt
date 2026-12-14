@@ -1,14 +1,15 @@
 PASS T-01 / T-07…10
 PASS T-11…13
 PASS T-04, T-06, T2
+PASS ticket list: all 300, 141 on time, 93 response, 105 resolution, 39 both, 159 unique breaches, 10 on 03.10
 {
-  date: '2026-12-14T16:48:04.052Z',
+  date: '2026-12-14T17:34:16.022Z',
   os: 'Darwin 27.2.0',
   cpu: 'Apple M3 Pro',
   browser: 'Chrome 158.0.8127.108 headless',
   node: 'v24.21.0',
   viewport: '1440x960',
   test: 'T-14 local / T2 / 300 / reload to rendered dashboard / warm cache / ms',
-  times: [ 73, 64, 65 ]
+  times: [ 68, 66, 65 ]
 }
 PASS T1 → T2 → T1, 390px, no JS errors

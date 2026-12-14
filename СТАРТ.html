@@ -5,7 +5,7 @@
 *{box-sizing:border-box}body{margin:0;background:#171715;color:#f6f4f0;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:1120px;padding:36px 26px 70px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #494536;padding-bottom:18px}b, a{color:#edc353}a{text-underline-offset:4px}a:hover{color:#fff}.hero{display:grid;grid-template-columns:1fr 1.12fr;gap:40px;align-items:center;margin:42px 0}img{width:100%;display:block;border:1px solid #494536;border-radius:8px}h1{font-size:clamp(34px,5vw,58px);letter-spacing:-.04em;margin:0;line-height:1.04}h2{font-size:23px;margin:0 0 12px}p{color:#ccc8bd}strong{color:#fff}.go{background:#edc353;color:#191917;padding:12px 19px;display:inline-block;border-radius:6px;font-weight:650;text-decoration:none}.go:hover{background:#ffdf8a;color:#171715}.grid{display:grid;grid-template-columns:1fr 1fr;gap:34px}section{border-top:1px solid #494536;padding-top:22px;margin-top:8px}li{margin:8px 0}ol{padding-left:22px}li::marker{color:#edc353}article{display:flex;justify-content:space-between;align-items:baseline;gap:15px;padding:10px 0;border-bottom:1px solid #33332e}article span{color:#c3bfb4;text-align:right;font-size:14px}small{color:#b6b2a7}.links{display:flex;gap:10px 20px;flex-wrap:wrap}footer{margin-top:42px;border-top:1px solid #494536;padding-top:20px}@media(max-width:770px){.hero,.grid{grid-template-columns:1fr;gap:24px}main{padding:20px}header{flex-wrap:wrap}article{display:block}article span{display:block;text-align:left}}
 </style>
 <main>
-<header><b>Кейс 19 · ИТ-поддержка</b><small>Сборка 1.0.0 · 14 декабря 2026</small></header>
+<header><b>Кейс 19 · ИТ-поддержка</b><small>Сборка 1.1.0 · 14 декабря 2026</small></header>
 <div class="hero"><div><h1>ИТ-Дашборд</h1>
 <p>Откройте <strong>Запустить.command</strong> на Mac или <strong>Start-Windows.cmd</strong> на Windows в папке проекта. Нужен Node.js 24. Пока работает сайт, оставьте терминал открытым.</p>
 <a class="go" href="http://127.0.0.1:3000/">Открыть дашборд →</a>
@@ -17,7 +17,7 @@
 <li>Выберите «Сети» и P2. Нажмите «Применить», затем откройте нарушения SLA. В <a href="results/02-TCK-T2.png">карточке TCK-T2</a> видно превышение обоих сроков.</li>
 <li>Вернитесь в обзор и скачайте CSV. Проверьте <a href="results/T1-P2.csv">строку отчёта</a>. Сбросьте фильтры.</li>
 <li>Откройте «Загрузка данных» → «Пример ошибки» → «Загрузить комплект». После <a href="results/03-error.png">ошибки в строке 2</a> сохранится старый набор.</li>
-<li>Выберите T2 и загрузите комплект. В <a href="results/04-T2.png">обзоре за октябрь</a> будет <b>159 нарушений из 300</b>. Верните T1 тем же способом.</li></ol></section>
+<li>Выберите T2 и загрузите комплект. В <a href="results/04-T2.png">обзоре за октябрь</a> будет <b>159 нарушений из 300</b>. Откройте «Заявки» и выберите <a href="results/07-T2-oct03.png">3 октября</a>. В списке 10 обращений, семь выполнены в срок.</li></ol></section>
 <section><h2>Материалы команды</h2>
 <article><a href="docs/R1/defense/ТЗ_ИТ-Дашборд.docx">Техническое задание</a><span>Полад · редакция от 8 декабря</span></article>
 <article><a href="docs/R1/Трекер_R1.xlsx">Трекер R1</a><span>Задачи, роли, риски</span></article>
@@ -30,7 +30,7 @@
 </section>
 <section><h2>Данные и результаты</h2>
 <p class="links"><a href="data/T1/">Вход T1</a><a href="data/T2/">Вход T2</a><a href="results/T1.csv">Отчёт T1</a><a href="results/T2.csv">Отчёт T2</a></p>
-<p>Сервер прошёл 24 проверки. При трёх повторных открытиях T2 в Chrome на Mac с M3 Pro отчёт появился за 73, 64 и 65 мс.</p>
+<p>Сервер прошёл 24 проверки. При трёх повторных открытиях T2 в Chrome на Mac с M3 Pro отчёт появился за 68, 66 и 65 мс.</p>
 <div class="links"><a href="results/tests.txt">Лог тестов</a><a href="results/browser.txt">Chrome</a><a href="results/Проверка.md">Протокол</a></div>
 </section>
 <section><h2>Перед защитой</h2><p>Для показа используйте выгрузку сайта. В старом отчёте 1С отличается строка Q01/P1. Повторную выгрузку из базы и правила расчёта ещё нужно подтвердить.</p>
